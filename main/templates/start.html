@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Литературный квест | Начало{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <!-- Заголовок с анимацией -->
+            <h1 class="display-4 mb-4 animate__animated animate__fadeInDown">Добро пожаловать в литературный квест!</h1>
+
+            <!-- Карточка с описанием -->
+            <div class="card shadow-lg p-4 mb-5 bg-white rounded animate__animated animate__fadeInUp">
+                <div class="card-body">
+                    <img src="{url_for('static', filename='img/riana.jpg')}"
+           alt="здесь должна была быть картинка, но не нашлась">
+                    <div class="mb-4">
+                        <i class="fas fa-book-open fa-4x text-primary"></i>
+                    </div>
+
+                    <!-- Текст описания -->
+                    <p class="lead mb-4">
+                        В этом увлекательном квесте ты познакомишься с творчеством великого русского поэта
+                        <span class="font-weight-bold">Сергея Александровича Есенина</span>.
+                    </p>
+
+                    <p class="mb-4">
+                        Твои правильные ответы на вопросы будут открывать новые фрагменты интерактивной карты,
+                        которая поможет тебе глубже понять жизнь и творчество поэта.
+                    </p>
+
+                    <!-- Кнопка начала -->
+                    <a href="{{ url_for('next_page') }}" class="btn btn-primary btn-lg px-5 py-3">
+                        <i class="fas fa-play mr-2"></i> Начать квест
+                    </a>
+                    <a class="btn btn-primary" href="/leaders">Таблица Лидеров</a>
+
+                </div>
+            </div>
+
+            <!-- Дополнительная информация -->
+            <div class="text-muted small">
+                <p>Рекомендуем использовать настольный компьютер для лучшего опыта</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<!-- Дополнительные стили -->
+<style>
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+    }
+    .card {
+        border: none;
+        transition: transform 0.3s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    .btn-primary {
+        background-color: #4e73df;
+        border-color: #4e73df;
+        transition: all 0.3s;
+    }
+    .btn-primary:hover {
+        background-color: #2e59d9;
+        transform: scale(1.05);
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<!-- Анимации и дополнительные скрипты -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<script>
+    // Небольшая анимация при загрузке
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            document.querySelector('.card').classList.add('animate__pulse');
+        }, 1000);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Квест: Есенин | Часть 2{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-book-open mr-2"></i> Квест по Есенину — Часть 2</h2>
+        </div>
+
+        <div class="card-body">
+            <form action="{{ url_for('second_question') }}" method="post" class="quest-form">
+                <div class="row">
+                    <!-- Левая колонка с вопросами -->
+                    <div class="col-lg-6">
+                        <div class="question-card mb-4">
+                            <h5 class="question-text"><span class="question-number">1.</span> Какое прозвище дал Есенин Гиппиус? </h5>
+                            <input type="text" name="q1" class="form-control form-control-lg" required>
+                        </div>
+
+                        <div class="question-card mb-4">
+                            <h5 class="question-text"><span class="question-number">2.</span> Какая тема появилась в произведениях Есенина во время знакомства с Мережковскими?</h5>
+                            <input type="text" name="q2" class="form-control form-control-lg" required>
+                        </div>
+
+                        <div class="question-card mb-4">
+                            <h5 class="question-text"><span class="question-number">3.</span>Кого приглашали в качестве "экзотического блюда"?  </h5>
+                            <input type="text" name="q3" class="form-control form-control-lg" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg btn-block submit-btn">
+                            <i class="fas fa-paper-plane mr-2"></i> Отправить ответы
+                        </button>
+
+                        {% if error %}
+                            <div class="alert alert-danger mt-4">
+                                <i class="fas fa-exclamation-circle mr-2"></i> {{ error }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Правая колонка с картинками -->
+                    <div class="col-lg-6">
+                        <div class="image-container">
+                            <img src="{{ url_for('static', filename='img/текст2.png') }}"
+                                 class="quest-image img-thumbnail mb-4"
+                                 alt="Сергей Есенин в молодости">
+
+                            <img src="{{ url_for('static', filename='информация/2/map2.png') }}"
+                                 class="quest-image img-thumbnail"
+                                 alt="Родное село Есенина">
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    .quest-form {
+        padding: 20px;
+    }
+
+    .question-card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .question-card:hover {
+        background: #e9ecef;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .question-number {
+        color: #007bff;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    .question-text {
+        color: #343a40;
+        margin-bottom: 15px;
+    }
+
+    .submit-btn {
+        padding: 12px 24px;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        transition: all 0.3s;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+    }
+
+    .quest-image {
+        border-radius: 15px;
+        transition: all 0.3s;
+        border: 3px solid #dee2e6;
+    }
+
+    .quest-image:hover {
+        transform: scale(1.02);
+        border-color: #007bff;
+    }
+
+    .image-container {
+        position: sticky;
+        top: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<!-- Подключаем Font Awesome для иконок -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<script>
+    // Анимация при загрузке
+    document.addEventListener('DOMContentLoaded', function() {
+        const questions = document.querySelectorAll('.question-card');
+        questions.forEach((q, i) => {
+            q.style.opacity = '0';
+            q.style.transform = 'translateY(20px)';
+            q.style.animation = `fadeInUp 0.5s ease forwards ${i * 0.2}s`;
+        });
+
+        // Добавляем стили для анимации
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}
