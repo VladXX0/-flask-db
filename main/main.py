@@ -6,8 +6,7 @@ from data import db_session
 from datetime import datetime
 from flask import session
 from data.record import Record
-#lp67gh2345@gmail.com
-#Vlad10112008
+
 
 # Сначала создаем экземпляр Flask приложения
 app = Flask(__name__)
